@@ -49,8 +49,16 @@
   become: true
   tags: [config]
   ansible.builtin.template:
-    src: nginx-lighthouse.conf.j2
+    src: nginx.conf.j2
     dest: "{{ nginx_config_dest }}"
+    mode: "0644"
+
+- name: Lighthouse config
+  become: true
+  tags: [config]
+  ansible.builtin.template:
+    src: lighthouse.conf.j2
+    dest: "{{ lighhouse_config_dest }}"
     mode: "0644"
   notify: Reload Nginx
 
@@ -58,7 +66,7 @@
   become: true
   tags: [config]
   ansible.builtin.template:
-    src: app.js.j2
-    dest: "{{ lighthouse_config_dest }}"
+    src: variables.py.j2
+    dest: "{{ lighthouse_app_dest }}"
     mode: "0644"
   notify: Reload Nginx
