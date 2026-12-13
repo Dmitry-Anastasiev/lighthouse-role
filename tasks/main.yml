@@ -1,0 +1,64 @@
+# SPDX-License-Identifier: MIT-0
+---
+# tasks file for lighthouse-role
+- name: Install Nginx
+  become: true
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+    update_cache: true
+  notify: Start Nginx
+
+- name: Download Lighthouse
+  tags: [download]
+  ansible.builtin.get_url:
+    url: "{{ lighthouse_url }}"
+    dest: /tmp/lighthouse.tar.gz
+    mode: "0644"
+
+- name: Create dir for LightHouse
+  become: true
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ nginx_user_name }}"
+    group: "{{ nginx_user_name }}"
+    mode: "0755"
+  loop:
+    - "{{ lighthouse_path }}"
+    - "{{ lighthouse_path }}/app"
+
+- name: Unarchive Lighthouse
+  become: true
+  ansible.builtin.unarchive:
+    src: /tmp/lighthouse.tar.gz
+    dest: /tmp
+    remote_src: true
+
+- name: Copy to /var/www
+  become: true
+  ansible.builtin.copy:
+    src: /tmp/lighthouse-master/
+    dest: "{{ lighthouse_path }}"
+    remote_src: true
+    owner: "{{ nginx_user_name }}"
+    group: "{{ nginx_user_name }}"
+    mode: "0755"
+
+- name: Nginx config for Lighthouse
+  become: true
+  tags: [config]
+  ansible.builtin.template:
+    src: nginx-lighthouse.conf.j2
+    dest: "{{ nginx_config_dest }}"
+    mode: "0644"
+  notify: Reload Nginx
+
+- name: Deploy Lighthouse variables
+  become: true
+  tags: [config]
+  ansible.builtin.template:
+    src: app.js.j2
+    dest: "{{ lighthouse_config_dest }}"
+    mode: "0644"
+  notify: Reload Nginx

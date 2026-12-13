@@ -1,0 +1,10 @@
+# SPDX-License-Identifier: MIT-0
+---
+# defaults file for lighthouse-role
+nginx_user_name: www-data
+nginx_port: 8080
+nginx_config_dest: /etc/nginx/nginx.conf # или conf.d/lighthouse.conf
+
+lighthouse_url: "https://github.com/VKCOM/Lighthouse/archive/refs/heads/master.tar.gz"
+lighthouse_path: /var/www/lighthouse
+lighthouse_config_dest: "{{ lighthouse_path }}/app/app.js"

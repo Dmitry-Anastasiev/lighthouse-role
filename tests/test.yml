@@ -1,0 +1,7 @@
+# SPDX-License-Identifier: MIT-0
+---
+- name: Test Lighthouse
+  hosts: localhost
+  remote_user: root
+  roles:
+    - role: lighthouse-role
