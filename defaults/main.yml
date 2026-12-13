@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: MIT-0
 ---
 # defaults file for lighthouse-role
-nginx_user_name: www-data
+lighthouse_user_name: www-data
 lighthouse_path: /var/www/lighthouse
 lighthouse_port: 8080

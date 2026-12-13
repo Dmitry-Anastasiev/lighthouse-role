@@ -2,6 +2,6 @@
 ---
 # vars file for lighthouse-role
 lighthouse_url: "https://github.com/VKCOM/lighthouse/archive/refs/heads/master.tar.gz"
-nginx_config_dest: /etc/nginx/nginx.conf
+lighthouse_nginx_config_dest: /etc/nginx/nginx.conf
 lighthouse_config_dest: /etc/nginx/conf.d/lighthouse.conf
 lighthouse_app_dest: "{{ lighthouse_path }}/app/variables.py"
