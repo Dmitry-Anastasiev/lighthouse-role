@@ -58,7 +58,7 @@
   tags: [config]
   ansible.builtin.template:
     src: lighthouse.conf.j2
-    dest: "{{ lighhouse_config_dest }}"
+    dest: "{{ lighthouse_config_dest }}"
     mode: "0644"
   notify: Reload Nginx
 
